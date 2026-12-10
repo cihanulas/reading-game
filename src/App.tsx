@@ -11,6 +11,7 @@ import { ProfilesScreen } from './screens/ProfilesScreen';
 import { TextSelectScreen } from './screens/TextSelectScreen';
 import { TeacherScreen } from './screens/TeacherScreen';
 import { TreasureScreen } from './screens/TreasureScreen';
+import { AdventureScreen } from './screens/AdventureScreen';
 import { useApp, type Screen } from './store/app';
 
 // Charts are heavy; load them only when the progress screen is opened.
@@ -44,6 +45,8 @@ function renderScreen(screen: Screen) {
           <ProgressScreen />
         </Suspense>
       );
+    case 'adventure':
+      return <AdventureScreen />;
     case 'teacher':
       return <TeacherScreen />;
   }

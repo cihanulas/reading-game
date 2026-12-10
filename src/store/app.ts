@@ -15,6 +15,7 @@ export type Screen =
   | 'treasure'
   | 'journey'
   | 'progress'
+  | 'adventure'
   | 'teacher';
 
 /** Island game modes available from the home screen. */
