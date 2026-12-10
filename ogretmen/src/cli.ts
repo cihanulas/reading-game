@@ -2,24 +2,28 @@
 //   npm run ogretmen -- ders --resim sayfa.jpg [--resim 2.jpg] [--sinif 4] [--istek "..."] [--dil tr]
 //   npm run ogretmen -- ders --konu "Su döngüsü" --sinif 3
 //   npm run ogretmen -- ders --metin "..."
+//   npm run ogretmen -- ders --pdf sayfa.pdf
+//   npm run ogretmen -- pdf-metin sayfa.pdf [sayfa.md]
 //   npm run ogretmen -- sinav <id> [--sayi 5] [--istek "..."]
 //   npm run ogretmen -- sor <id> "Kesirler neden alt alta yazılır?" [--resim soru.jpg]
 //   npm run ogretmen -- liste
 //   npm run ogretmen -- modeller
 //   npm run ogretmen -- dogrula <dosya.json> <source|lesson|quiz|answer>
-import { readFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { Cursor } from '@cursor/sdk';
 import { askTutor, createLessonFromInput, loadConfig, makeQuiz, type OnProgress } from './agents.ts';
+import { pdfToMarkdown } from './pdf.ts';
 import { lessonDir, listLessons, MIME_BY_EXT, type UploadedImage } from './store.ts';
 import { validateContract, type ContractName } from './validate.ts';
-import type { LessonLang } from './types.ts';
+import { MAX_PDF_BYTES, type LessonLang } from './types.ts';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     resim: { type: 'string', multiple: true },
+    pdf: { type: 'string' },
     metin: { type: 'string' },
     konu: { type: 'string' },
     sinif: { type: 'string' },
@@ -37,12 +41,18 @@ async function loadImage(path: string): Promise<UploadedImage> {
   return { data: await readFile(path), mimeType };
 }
 
+async function loadPdf(path: string): Promise<Buffer> {
+  if ((await stat(path)).size > MAX_PDF_BYTES) throw new Error('PDF çok büyük (en fazla 10 MB).');
+  return readFile(path);
+}
+
 async function main(command: string | undefined, rest: string[]): Promise<number> {
   switch (command) {
     case 'ders': {
       const meta = await createLessonFromInput(
         {
           images: await Promise.all((values.resim ?? []).map(loadImage)),
+          pdf: values.pdf !== undefined ? await loadPdf(values.pdf) : undefined,
           text: values.metin,
           topic: values.konu,
           grade: values.sinif ? Number(values.sinif) : undefined,
@@ -54,6 +64,14 @@ async function main(command: string | undefined, rest: string[]): Promise<number
       );
       console.log(`\nDers: ${meta.id} (${meta.status})${meta.error ? ` – ${meta.error}` : ''}`);
       console.log(`Klasör: ${lessonDir(meta.id)}`);
+      return 0;
+    }
+    case 'pdf-metin': {
+      const [input, output] = rest;
+      if (!input || rest.length > 2) throw new Error('Kullanım: pdf-metin <dosya.pdf> [çıktı.md]');
+      const markdown = await pdfToMarkdown(await loadPdf(input));
+      if (output) await writeFile(output, markdown, { encoding: 'utf8', flag: 'wx' });
+      else process.stdout.write(markdown);
       return 0;
     }
     case 'sinav': {
@@ -86,7 +104,7 @@ async function main(command: string | undefined, rest: string[]): Promise<number
       return errors.length ? 1 : 0;
     }
     default:
-      console.log('Komutlar: ders, sinav, sor, liste, modeller, dogrula. Ayrıntı: ogretmen/README.md');
+      console.log('Komutlar: ders, pdf-metin, sinav, sor, liste, modeller, dogrula. Ayrıntı: ogretmen/README.md');
       return 1;
   }
 }

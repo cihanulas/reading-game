@@ -3,6 +3,8 @@
 
 export type LessonLang = 'tr' | 'de' | 'en';
 
+export const MAX_PDF_BYTES = 10 * 1024 * 1024;
+
 /** Normalleştirilmiş kutu: 0–1 aralığında, resmin sol üst köşesine göre. */
 export interface Box {
   x: number;

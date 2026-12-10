@@ -6,6 +6,7 @@ import { basename, join } from 'node:path';
 import {
   askTutor,
   createLesson,
+  createLessons,
   lessonDir,
   listLessons,
   loadConfig,
@@ -96,6 +97,15 @@ function langOf(value: string | undefined): LessonLang | undefined {
   return value === 'tr' || value === 'de' || value === 'en' ? value : undefined;
 }
 
+function lessonLanguages(value: string | undefined): [LessonLang, ...LessonLang[]] {
+  if (value === 'tr,de') return ['tr', 'de'];
+  if (value === 'de,tr') return ['de', 'tr'];
+  if (!value) return ['tr'];
+  const lang = langOf(value);
+  if (!lang) throw new Error('Geçersiz anlatım dili seçimi.');
+  return [lang];
+}
+
 function gradeOf(value: string | undefined): number | undefined {
   const grade = Number(value);
   return Number.isInteger(grade) && grade >= 1 && grade <= 12 ? grade : undefined;
@@ -177,19 +187,22 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
   if (req.method === 'POST' && parts.length === 3 && parts[2] === 'dersler') {
     const teacher = requireConfig();
     const form = await formData(req);
-    const meta = await createLesson(
+    const pdfs = form.files.filter((file) => file.name === 'pdf');
+    if (pdfs.length > 1) throw new Error('En fazla bir PDF gönderilebilir.');
+    const [first, ...others] = await createLessons(
       {
         images: imagesOf(form.files),
+        pdf: pdfs[0]?.data,
         text: form.fields.metin,
         topic: form.fields.konu,
         grade: gradeOf(form.fields.sinif),
-        lang: langOf(form.fields.dil),
         request: form.fields.istek,
       },
       teacher.model,
+      lessonLanguages(form.fields.dil),
     );
-    enqueue(() => runLesson(meta.id, teacher, onProgress));
-    send(res, 202, { id: meta.id });
+    for (const { id } of [first, ...others]) enqueue(() => runLesson(id, teacher, onProgress));
+    send(res, 202, others.length ? { id: first.id, ids: [first.id, ...others.map(({ id }) => id)] } : { id: first.id });
     return;
   }
 

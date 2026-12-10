@@ -22,8 +22,13 @@ export function imageUrl(id: string, file: string): string {
   return `/api/ogretmen/dersler/${id}/girdi/${file.split('/').pop()}`;
 }
 
-export function createLesson(form: FormData): Promise<{ id: string }> {
-  return fetch('/api/ogretmen/dersler', { method: 'POST', body: form }).then((response) => parse<{ id: string }>(response));
+interface CreatedLesson {
+  id: string;
+  ids?: string[];
+}
+
+export function createLesson(form: FormData): Promise<CreatedLesson> {
+  return fetch('/api/ogretmen/dersler', { method: 'POST', body: form }).then((response) => parse<CreatedLesson>(response));
 }
 
 export function explainIn(id: string, lang: 'tr' | 'de'): Promise<{ id: string }> {

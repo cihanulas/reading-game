@@ -75,6 +75,30 @@ npm run ogretmen -- dogrula ogretmen/ornekler/lesson.json lesson
 Kontroller: `npm test` (sözleşme testleri dahil), `npm run ogretmen:check` (tip kontrolü).
 Node 22.18+ gerekir (TypeScript dosyaları derlemeden çalışır).
 
+## PDF lesson sources
+
+Select a PDF in the teacher screen's shared photo and PDF picker, or run `npm run ogretmen -- ders --pdf "C:\path\lesson.pdf"`.
+The server extracts selectable text locally with PDF.js, groups it by page in Markdown,
+and saves it as lesson text for retries and language changes. The raw PDF is not saved or sent
+to Cursor; the extracted text is sent to the configured model when generating the lesson.
+Do not upload sensitive material.
+
+One PDF per lesson is supported, up to 10 MiB, 25 pages, and 32,000 Markdown characters.
+Split longer documents into the relevant pages. Scans are not OCR'd and diagrams are not
+extracted; upload page photos when the lesson needs them.
+
+For local conversion without generating a lesson or using an API key:
+
+```powershell
+node ogretmen\src\cli.ts pdf-metin "C:\path\lesson.pdf" "C:\path\lesson.md"
+```
+
+## Lesson languages
+
+On the teacher screen, select both Turkish and German to create two independent lessons
+from the same input. The API accepts `dil=tr,de` and returns `202` with `id` (the first lesson)
+and `ids` (both lessons). A single-language request still returns only `id`.
+
 ## Veri sözleşmeleri
 
 Tam tanım `src/types.ts`; örnekler `ornekler/`. Özet:

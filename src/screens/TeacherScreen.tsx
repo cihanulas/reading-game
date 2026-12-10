@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GraduationCap } from 'lucide-react';
-import type { Lesson, LessonLang, LessonListItem, LessonMeta, Quiz, TutorAnswer } from '../../ogretmen/src/types';
+import { MAX_PDF_BYTES, type Lesson, type LessonLang, type LessonListItem, type LessonMeta, type Quiz, type TutorAnswer } from '../../ogretmen/src/types';
 import { useProfile } from '../db/useProfile';
 import { useApp } from '../store/app';
 import { ask, answerImageUrl, createLesson, explainIn, getLesson, getLessonMeta, imageUrl, listLessons, listen, makeQuiz, retryLesson } from '../teacher/api';
@@ -27,6 +27,7 @@ export function TeacherScreen() {
   const [error, setError] = useState<string | null>(null);
   const [meta, setMeta] = useState<LessonMeta | null>(null);
   const [progress, setProgress] = useState('');
+  const [queuedBoth, setQueuedBoth] = useState(false);
 
   const refresh = () => {
     listLessons().then((items) => {
@@ -35,7 +36,16 @@ export function TeacherScreen() {
     }).catch(() => setOffline(true));
   };
 
-  useEffect(refresh, []);
+  useEffect(() => {
+    if (view.name === 'list') refresh();
+  }, [view.name]);
+
+  const hasPendingLessons = lessons?.some(({ status }) => status === 'understanding' || status === 'teaching');
+  useEffect(() => {
+    if (view.name !== 'list' || !hasPendingLessons) return;
+    const timer = window.setInterval(refresh, 2000);
+    return () => window.clearInterval(timer);
+  }, [view.name, hasPendingLessons]);
 
   useEffect(() => {
     if (view.name !== 'wait') return;
@@ -69,25 +79,52 @@ export function TeacherScreen() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!profile) return;
-    const data = new FormData(event.currentTarget);
-    const files = (data.getAll('resim') as File[]).filter((file) => file.size > 0).slice(0, 4);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setQueuedBoth(false);
+    const languages = data.getAll('dil');
+    if (!languages.length) {
+      setError(t('teacher.needLanguage'));
+      return;
+    }
+    const photos: File[] = [];
+    const pdfs: File[] = [];
+    for (const file of data.getAll('dosya')) {
+      if (!(file instanceof File) || !file.name) continue;
+      if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) pdfs.push(file);
+      else if (file.size > 0) photos.push(file);
+    }
+    if (pdfs.length > 1) {
+      setError(t('teacher.pdfCount'));
+      return;
+    }
+    const [pdf] = pdfs;
     const text = String(data.get('metin') ?? '').trim();
     const topic = String(data.get('konu') ?? '').trim();
-    if (!files.length && !text && !topic) {
+    if (!photos.length && !pdf && !text && !topic) {
       setError(t('teacher.needInput'));
+      return;
+    }
+    if (pdf && (pdf.size === 0 || pdf.size > MAX_PDF_BYTES)) {
+      setError(t('teacher.pdfSize'));
       return;
     }
     setBusy(true);
     setError(null);
-    const form = new FormData();
-    for (const file of files) form.append('resim', await shrinkImage(file));
-    form.set('metin', text);
-    form.set('konu', topic);
-    form.set('sinif', String(data.get('sinif') ?? ''));
-    form.set('dil', String(data.get('dil') ?? 'tr'));
-    form.set('istek', String(data.get('istek') ?? ''));
     try {
-      const { id } = await createLesson(form);
+      data.delete('dosya');
+      if (pdf) data.set('pdf', pdf);
+      for (const file of photos.slice(0, 4)) data.append('resim', await shrinkImage(file));
+      data.set('metin', text);
+      data.set('konu', topic);
+      data.set('dil', languages.join(','));
+      const { id, ids } = await createLesson(data);
+      if (ids && ids.length > 1) {
+        form.reset();
+        setQueuedBoth(true);
+        refresh();
+        return;
+      }
       setMeta(null);
       setProgress('');
       setView({ name: 'wait', id });
@@ -169,9 +206,9 @@ export function TeacherScreen() {
         <>
           <form className="card teacher-form" onSubmit={onSubmit}>
             <h3>{t('teacher.new')}</h3>
-            <label>{t('teacher.photo')}
-              <input name="resim" type="file" accept="image/*" capture="environment" multiple />
-              <small>{t('teacher.photoHint')}</small>
+            <label>{t('teacher.files')}
+              <input name="dosya" type="file" accept="image/*,.pdf,application/pdf" multiple />
+              <small>{t('teacher.filesHint')}</small>
             </label>
             <label>{t('teacher.topic')}
               <input name="konu" type="text" maxLength={200} />
@@ -179,12 +216,14 @@ export function TeacherScreen() {
             <label>{t('teacher.text')}
               <textarea name="metin" rows={3} maxLength={8000} />
             </label>
-            <label>{t('teacher.explainLang')}
-              <select name="dil" defaultValue={profile.lang === 'de' ? 'de' : 'tr'}>
-                <option value="tr">{t('teacher.lang_tr')}</option>
-                <option value="de">{t('teacher.lang_de')}</option>
-              </select>
-            </label>
+            <fieldset className="teacher-languages">
+              <legend>{t('teacher.explainLang')}</legend>
+              <div className="teacher-language-options">
+                <label><input name="dil" type="checkbox" value="tr" defaultChecked={profile.lang !== 'de'} />{t('teacher.lang_tr')}</label>
+                <label><input name="dil" type="checkbox" value="de" defaultChecked={profile.lang === 'de'} />{t('teacher.lang_de')}</label>
+              </div>
+              <small>{t('teacher.languageHint')}</small>
+            </fieldset>
             <label>{t('teacher.grade')}
               <input name="sinif" type="number" min={1} max={12} defaultValue={profile.ageGroup === '14-18' ? 8 : 4} />
             </label>
@@ -192,18 +231,20 @@ export function TeacherScreen() {
               <input name="istek" type="text" placeholder={t('teacher.requestHint')} maxLength={300} />
             </label>
             <button type="submit" className="btn primary" disabled={busy}>{t('teacher.start')}</button>
+            {queuedBoth && <p role="status">{t('teacher.queuedBoth')}</p>}
           </form>
           <h3>{t('teacher.list')}</h3>
           {lessons?.length === 0 && <p>{t('teacher.empty')}</p>}
           <ul className="teacher-list">
             {(lessons ?? []).map((lesson) => {
-              const category = lesson.subject || t(`teacher.lang_${lesson.input.lang === 'de' ? 'de' : 'tr'}`);
+              const language = t(`teacher.lang_${lesson.input.lang === 'de' ? 'de' : 'tr'}`);
               const heading = lesson.title || lesson.topic || t(`teacher.status_${lesson.status}`);
               return (
               <li key={lesson.id} className="card teacher-lesson">
                 <h4 className="teacher-lesson-title">{heading}</h4>
                 <p className="teacher-lesson-topic">
-                  <span className="teacher-cat">{category}</span>
+                  <span className="teacher-cat">{language}</span>
+                  {lesson.subject && <span>{lesson.subject}</span>}
                   {lesson.title && lesson.topic ? <span>{lesson.topic}</span> : null}
                 </p>
                 <p className="teacher-lesson-meta">{new Date(lesson.createdAt).toLocaleString(profile.lang)} · {t(`teacher.status_${lesson.status}`)}{lesson.error ? ` · ${lesson.error}` : ''}</p>

@@ -1,6 +1,6 @@
 ---
 name: ders-ogretmeni
-description: Turns a child's textbook/notebook page photo, pasted text, or topic name into an animated, spoken lesson (Kaptan Kelime) following the ogretmen/ contracts; can also create quizzes and answer follow-up questions. Use when the user shares a page photo or asks to explain a lesson topic to a child, prepare a quiz from a lesson, or test the teacher agents (ders anlat, konu anlat, sayfayı açıkla, sınav hazırla, öğretmen).
+description: Turns a child's textbook/notebook page photo, PDF, pasted text, or topic name into an animated, spoken lesson (Kaptan Kelime) following the ogretmen/ contracts; can also create quizzes and answer follow-up questions. Use when the user shares a page photo or PDF or asks to explain a lesson topic to a child, prepare a quiz from a lesson, or test the teacher agents.
 ---
 
 # Ders Öğretmeni
@@ -9,6 +9,8 @@ Talimatların ve sözleşmelerin tek kaynağı `ogretmen/` klasörüdür. Bu ski
 ilgili dosyayı oku ve uygula.
 
 ## Yol seçimi
+
+For a local PDF with selectable text, use `npm run ogretmen -- ders --pdf "C:\path\lesson.pdf"`. If no API key is configured, first extract Markdown with the [PDF to Markdown skill](../pdf-to-markdown/SKILL.md) and use it as the text source in the manual workflow below.
 
 1. **Resim diskte bir dosya, ya da girdi metin/konu** ve `ogretmen/.env.local` içinde
    `CURSOR_API_KEY` varsa → hattı çalıştır (Cursor SDK ajanları):

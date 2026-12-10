@@ -14,6 +14,7 @@ export {
 } from './agents.ts';
 export {
   createLesson,
+  createLessons,
   dataRoot,
   lessonDir,
   listLessons,

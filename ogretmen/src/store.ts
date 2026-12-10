@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pdfToMarkdown } from './pdf.ts';
 import type { LessonInput, LessonLang, LessonListItem, LessonMeta } from './types.ts';
 
 /**
@@ -72,13 +73,24 @@ export interface UploadedImage {
   mimeType: string;
 }
 
+export type NewLessonInput = Omit<LessonInput, 'images'> & { images?: UploadedImage[]; pdf?: Buffer };
+
 export async function createLesson(
-  input: Omit<LessonInput, 'images'> & { images?: UploadedImage[] },
+  input: NewLessonInput,
   model: string,
 ): Promise<LessonMeta> {
-  const images = input.images ?? [];
-  if (!images.length && !input.text?.trim() && !input.topic?.trim()) {
-    throw new Error('Resim, metin veya konu gerekli.');
+  const [lesson] = await createLessons(input, model, [input.lang ?? 'tr']);
+  return lesson;
+}
+
+export async function createLessons(
+  input: Omit<NewLessonInput, 'lang'>,
+  model: string,
+  languages: readonly [LessonLang, ...LessonLang[]],
+): Promise<LessonMeta[]> {
+  const { images = [], pdf, text: suppliedText, ...details } = input;
+  if (!images.length && !pdf && !suppliedText?.trim() && !details.topic?.trim()) {
+    throw new Error('Resim, PDF, metin veya konu gerekli.');
   }
   if (images.length > MAX_IMAGES) throw new Error(`En fazla ${MAX_IMAGES} resim gönderilebilir.`);
   for (const img of images) {
@@ -86,6 +98,20 @@ export async function createLesson(
     if (img.data.length > MAX_IMAGE_BYTES) throw new Error('Resim çok büyük (en fazla 8 MB).');
   }
 
+  const markdown = pdf ? await pdfToMarkdown(pdf) : undefined;
+  const text = [markdown?.trim(), suppliedText?.trim()].filter(Boolean).join('\n\n');
+  const lessons: LessonMeta[] = [];
+  for (const lang of languages) {
+    lessons.push(await saveLesson({ ...details, images, text }, model, lang));
+  }
+  return lessons;
+}
+
+async function saveLesson(
+  { images, text, topic, grade, request }: Pick<NewLessonInput, 'topic' | 'grade' | 'request'> & { images: UploadedImage[]; text: string },
+  model: string,
+  lang: LessonLang,
+): Promise<LessonMeta> {
   const now = new Date();
   const id = `${now.toISOString().slice(0, 10)}-${randomBytes(3).toString('hex')}`;
   const dir = lessonDir(id);
@@ -98,26 +124,25 @@ export async function createLesson(
     files.push(name);
   }
 
-  const lang: LessonLang = input.lang ?? 'tr';
   const meta: LessonMeta = {
     id,
     createdAt: now.toISOString(),
     updatedAt: now.toISOString(),
     status: 'understanding',
     input: {
-      kind: images.length ? 'page' : input.text?.trim() ? 'text' : 'topic',
+      kind: images.length ? 'page' : text ? 'text' : 'topic',
       images: files,
       lang,
-      ...(input.grade ? { grade: input.grade } : {}),
-      ...(input.request?.trim() ? { request: input.request.trim() } : {}),
+      ...(grade ? { grade } : {}),
+      ...(request?.trim() ? { request: request.trim() } : {}),
     },
     model,
     agentIds: {},
     quizzes: 0,
     answers: 0,
   };
-  if (input.text?.trim()) await writeFile(join(dir, 'girdi', 'metin.txt'), input.text.trim(), 'utf8');
-  if (input.topic?.trim()) await writeFile(join(dir, 'girdi', 'konu.txt'), input.topic.trim(), 'utf8');
+  if (text) await writeFile(join(dir, 'girdi', 'metin.txt'), text, 'utf8');
+  if (topic?.trim()) await writeFile(join(dir, 'girdi', 'konu.txt'), topic.trim(), 'utf8');
   await writeJson(join(dir, 'meta.json'), meta);
   return meta;
 }
