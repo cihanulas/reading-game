@@ -1,0 +1,104 @@
+{
+  "forest": {
+    "0": {
+      "title": "Bahçıvanın köprüsü",
+      "text": "Bahçıvan Ada, dere üzerindeki tahta köprüyü onarıyor. Sabah yağmurundan sonra tahtalar kayganlaşmış. Ada, ziyaretçilerin düşmemesi için köprünün girişine kum serpmiş. Biraz sonra güneş çıkınca tahtalar kuruyacak ve kumu süpürebilecek.",
+      "questions": [
+        { "prompt": "Ada köprüye neden kum serpti?", "hint": "Yağmurdan sonra tahtaların nasıl olduğuna bak.", "options": ["Kimsenin kayıp düşmemesi için", "Tahtaları nemli tutmak için", "Köprünün girişini süslemek için"] },
+        { "prompt": "Ada kumu ne zaman süpürebilecek?", "hint": "Güneş çıkınca tahtalara ne olacak?", "options": ["Tahtalar kuruduğunda", "Ziyaretçiler geçmeye başladığında", "Bir sonraki yağmur başladığında"] }
+      ]
+    },
+    "1": {
+      "title": "Yapraklardan ok",
+      "text": "Yel, ormanda birbirine benzeyen iki patikanın başında durdu. Rehber, taşların üstüne yapraklardan ok yapmıştı. Açık renkli kuru yapraklar rüzgârda savruldu ama nemli, koyu yeşil yapraklar taşa yapışıp kaldı. Yel kararsız kalınca taşların üzerinde kalan şekli aradı.",
+      "questions": [
+        { "prompt": "Yel yolu bulmak için hangi yapraklara güvenebilir?", "hint": "Okun hangi kısmı rüzgârda yerinde kaldı?", "options": ["Nemli, koyu yeşil yapraklara", "Açık renkli, kuru yapraklara", "Patikaya savrulan yapraklara"] },
+        { "prompt": "Bu durumda dalların hareket etmesi neden yol işareti sayılmaz?", "hint": "Rehberin işareti nereye bıraktığını düşün.", "options": ["Rehber işareti dallara değil, taşlara koydu.", "Rehber rüzgârın yönünü taklit etti.", "Yel kuru yaprakların yerlerini ezberledi."] }
+      ]
+    },
+    "2": {
+      "title": "Gece açan çiçek",
+      "text": "Lina, orman kenarındaki beyaz çiçekleri öğle vakti görmek istedi ama hepsi kapalıydı. Akşam dönünce çiçeklerin açıldığını ve çevrelerinde iri güvelerin uçtuğunu gördü. Ertesi gün kardeşi aynı çiçekleri görmeye gelmek istedi. Lina, iki ziyaretini karşılaştırıp ona bir saat önerdi.",
+      "questions": [
+        { "prompt": "Lina kardeşine hangi zamanı önermiş olabilir?", "hint": "Lina çiçekleri ne zaman açık gördü?", "options": ["Akşamı", "Öğle vaktini", "Öğleden hemen öncesini"] },
+        { "prompt": "Bu hikâyenin ana fikri nedir?", "hint": "İki ziyaret arasındaki değişikliğe bak.", "options": ["Aynı yer farklı saatlerde farklı görünebilir.", "Beyaz çiçekler yalnızca orman kenarında yetişir.", "Güveler öğle vakti daha kolay görülür."] }
+      ]
+    },
+    "3": {
+      "title": "Sincabın deposu",
+      "text": "Toprak, orman yolunun kenarına bir avuç fındık bıraktı. Bir sincap fındıkları tek tek alıp farklı ağaçların diplerine gömdü. Toprak hepsinin tek bir yuvaya taşınmasını bekliyordu. Rehber, «Bir saklama yeri bozulursa ötekiler kalır,» dedi. Toprak sonraki kutuyu tek yere değil, birkaç kuru noktaya paylaştırdı.",
+      "questions": [
+        { "prompt": "Sincabın fındıkları farklı yerlere gömmesi ne işe yarar?", "hint": "Bir saklama yeri bozulduğunda ne kalır?", "options": ["Bazı fındıkların yine bulunabilmesini sağlar.", "Bütün fındıkları daha hızlı yemesini sağlar.", "Tüm fındıkların tek seferde bulunmasını sağlar."] },
+        { "prompt": "Toprak sincapta gördüğü hangi davranışı uyguladı?", "hint": "Son cümlede Toprak'ın kutuyla ne yaptığına bak.", "options": ["Elindekileri birkaç yere dağıtmayı", "Elindekileri bir yuvada toplamayı", "Kutunun tamamını yol kenarında bırakmayı"] }
+      ]
+    }
+  },
+  "marsh": {
+    "0": {
+      "title": "Fener ustasının notu",
+      "text": "Fener ustası Deniz, kaleye giden yolu sisin kapladığını gördü. Mavi fener yalnızca yakın çevreyi, sarı fener ise uzaktaki patikayı aydınlatıyordu. Deniz, sarı feneri tepeye giden iskelenin başına, mavi feneri ise kulübenin yanındaki iskelenin başına astı.",
+      "questions": [
+        { "prompt": "Sis içindeki uzak patikayı görmek için hangi feneri izleyeceksin?", "hint": "Deniz uzak yolu göstermek için hangi feneri tepeye giden iskeleye astı?", "options": ["Sarı fener", "Mavi fener", "Fenersiz patika"] },
+        { "prompt": "Deniz'in kulübesine uğrayıp geçidin anahtarını alman gerekiyor. Hangi feneri izleyeceksin?", "hint": "Deniz kulübenin yanındaki iskeleye hangi feneri astı?", "options": ["Mavi fener", "Sarı fener", "Fenersiz patika"] }
+      ]
+    },
+    "1": {
+      "title": "Sazların fısıltısı",
+      "text": "Efe bataklıktaki iki iskeleye baktı. Batı iskelesinde sazlar hışırdıyordu ama tahta kazıklar dik duruyordu. Doğu iskelesinin başında rüzgâr yoktu; buna rağmen su vurdukça bir kazık yana eğiliyordu. Efe arkadaşına, «Gürültüyü değil, kazıkları izle,» dedi.",
+      "questions": [
+        { "prompt": "Hangi iskeleyi kullanmak daha güvenli görünüyor?", "hint": "Bir iskelenin kazıkları dik; diğerinde biri eğiliyor.", "options": ["Batı iskelesi", "Doğu iskelesi", "İkisi de aynı ölçüde güvenli görünüyor."] },
+        { "prompt": "Efe neden gürültüye güvenmiyor?", "hint": "Batıda duyulan ses nereden geliyor?", "options": ["Sazların sesi iskelenin sallandığı anlamına gelmez.", "Sazlar yalnızca hasarlı bir iskelede ses çıkarır.", "Doğu iskelesini rüzgârda duymak daha kolaydır."] }
+      ]
+    },
+    "2": {
+      "title": "Tersine dönen iz",
+      "text": "Mina, sulak alanda bir su kuşunun izlerini arıyordu. Kumda ince parmak izleri vardı; hepsi suya yöneliyordu. Suyun öbür yanında çamur bozulmamıştı. Arkadaşı kuşun karşı kıyıda olduğunu düşündü. Mina ise kıyıdan yüzerek ya da uçarak uzaklaşabileceğini hatırlattı.",
+      "questions": [
+        { "prompt": "İzlerden kesin olarak ne çıkarılabilir?", "hint": "Kuşun nereye vardığını değil, görünen izin yönünü düşün.", "options": ["İzler suya doğru gidiyor.", "Kuş karşı kıyıya yürüdü.", "Kuş kesinlikle uçarak uzaklaştı."] },
+        { "prompt": "Karşı kıyıda yeni iz olmaması ne anlama gelir?", "hint": "Mina birden fazla olasılık söylüyor.", "options": ["Kuşun sonra ne yaptığı yalnızca izlerden anlaşılamaz.", "Kuşun kesinlikle suya girmediğini gösterir.", "Karşı kıyıda iz aramaya gerek olmadığını kanıtlar."] }
+      ]
+    },
+    "3": {
+      "title": "Yüzen sepet",
+      "text": "Aras, saz sepetini tahta salın üzerinde taşırken sal bir yana yattı. Sepet ağır değildi ama salın kenarına bırakılmıştı. Aras sepeti ortadaki çizgiye çektiğinde sal yeniden düz durdu. Yolcu aynı yere ikinci bir sepet koymak istediğinde Aras önce iki sepetin yerini düşündü.",
+      "questions": [
+        { "prompt": "Salın dengesi ilk seferde nasıl düzeldi?", "hint": "Aras sepeti boşaltmadı; yerini değiştirdi.", "options": ["Sepeti salın ortasına çekerek", "Sepeti kenara daha da yaklaştırarak", "Sepettekileri suya boşaltarak"] },
+        { "prompt": "Aras ikinci sepet gelince neden yerleşimi yeniden düşünüyor?", "hint": "Salın yatmasına ağırlığın hangi tarafta olması yol açtı?", "options": ["İki sepet aynı kenarda durursa sal yine yana yatabilir.", "Sepetlerin yalnızca büyüklüğü dengeyi belirler.", "İkinci sepet gelince tahta salın ortası kaybolur."] }
+      ]
+    }
+  },
+  "ruins": {
+    "0": {
+      "title": "Saatçinin sırrı",
+      "text": "Saatçi Ekin, kalenin ışığını açan mekanizmayı inceliyor. Önce küçük dişliyi yerine takıyor, ardından büyük kolu çeviriyor. Kol ancak dişli takıldığında hareket ediyor. Ekin, acele edip kolu önce çevirmeye çalışmanın mekanizmayı çalıştırmayacağını söylüyor.",
+      "questions": [
+        { "prompt": "Işığı açmak için önce ne yapılmalı?", "hint": "Büyük kol hangi parça takıldığında hareket ediyor?", "options": ["Küçük dişli yerine takılmalı.", "Büyük kol çevrilmeli.", "Küçük dişli yerinden çıkarılmalı."] },
+        { "prompt": "Bir yolcu dişliyi takmadan kolu çevirmeye çalışırsa ne olur?", "hint": "Kolun hareket etmek için neye ihtiyacı var?", "options": ["Kol hareket etmez.", "Işık hemen yanar.", "Küçük dişli kendi kendine yerine oturur."] }
+      ]
+    },
+    "1": {
+      "title": "Kulenin iki gölgesi",
+      "text": "Gözcü Narin, sabah kulenin gölgesinin kırık duvara kadar uzandığını işaretledi. Öğle vakti aynı noktaya geldiğinde gölge kısalmıştı; artık yalnızca merdivenlere ulaşıyordu. Arkadaşı kulenin küçüldüğünü söyledi. Narin, taşların yerinde olduğunu ve yalnızca güneşin gökteki yerinin değiştiğini gösterdi.",
+      "questions": [
+        { "prompt": "Gölgenin boyu neden değişmiş olabilir?", "hint": "Taşların değil, neyin yeri değişti?", "options": ["Güneşin gökteki yeri değiştiği için", "Kule öğle vakti küçüldüğü için", "Merdivenler duvara yaklaştığı için"] },
+        { "prompt": "Hangi gözlem kule küçüldü fikrine karşı kanıt olur?", "hint": "Narin kulede neyi kontrol etti?", "options": ["Kulenin taşları yerinde duruyordu.", "Öğle vakti gölge kısaydı.", "Sabah gölge duvara kadar uzanıyordu."] }
+      ]
+    },
+    "2": {
+      "title": "Sessiz çanın izi",
+      "text": "Defne eski meydanda bir çan buldu. Çanın ipi kopmuştu, ama altındaki taşta defalarca çekilmiş bir ipin bıraktığı oluk görünüyordu. Yanındaki heykel pürüzsüzdü. Defne defterine, çanın bugün sessiz olsa da geçmişte sık kullanılmış olabileceğini yazdı.",
+      "questions": [
+        { "prompt": "Çanın eskiden sık kullanıldığına dair en iyi ipucu hangisi?", "hint": "Bir hareketin tekrarlandığını gösteren izi ara.", "options": ["Taşın üzerindeki ip oluğu", "Heykelin pürüzsüz olması", "Meydanda şimdi ses duyulmaması"] },
+        { "prompt": "Defne niçin «kullanılmış olabilir» diyor?", "hint": "Defne eski kullanımı bizzat gördü mü, yoksa bir iz mi buldu?", "options": ["Geçmişi doğrudan görmedi; bir izden sonuç çıkardı.", "Çanın her gün tam olarak kaç kez çaldığını bildi.", "Heykelin çanı çaldığını gördü."] }
+      ]
+    },
+    "3": {
+      "title": "Mozaik parçaları",
+      "text": "Baran, avludaki eski mozaiğin eksik parçasını arıyordu. Bulduğu düz mavi taş renk olarak uygundu fakat köşeleri sığmadı. Kenarı mavi, ortası gri olan ikinci taş boşluğu tam doldurdu ve komşu çizgiyi devam ettirdi. Baran yalnızca renge bakarak karar vermemenin önemini anladı.",
+      "questions": [
+        { "prompt": "İkinci taşın daha uygun olduğunu hangi iki ayrıntı gösterdi?", "hint": "Taş boşluğa nasıl oturdu ve çizgiye ne oldu?", "options": ["Boşluğu doldurdu ve çizgiyi sürdürdü.", "Düz maviydi ve diğerinden daha parlaktı.", "Griydi ve Baran onu önce buldu."] },
+        { "prompt": "Baran başka bir parça ararken neye bakmalı?", "hint": "İlk taşın doğru rengi vardı ama bu yeterli olmadı.", "options": ["Renk, şekil ve desenin birlikte uyumuna", "Yalnızca en parlak renge", "Yalnızca parçaları bulduğu sıraya"] }
+      ]
+    }
+  }
+}

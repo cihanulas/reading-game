@@ -1,0 +1,104 @@
+{
+  "forest": {
+    "0": {
+      "title": "Die Brücke der Gärtnerin",
+      "text": "Die Gärtnerin Ada repariert die Holzbrücke über dem Bach. Nach dem Morgenregen sind die Bretter rutschig. Damit niemand hinfällt, streut Ada Sand am Eingang der Brücke aus. Sobald die Sonne die Bretter getrocknet hat, kann sie den Sand wieder wegfegen.",
+      "questions": [
+        { "prompt": "Warum streut Ada Sand auf die Brücke?", "hint": "Schau nach, wie die Bretter nach dem Regen sind.", "options": ["Damit niemand ausrutscht und hinfällt", "Damit die Bretter feucht bleiben", "Um den Eingang der Brücke zu schmücken"] },
+        { "prompt": "Wann kann Ada den Sand wegfegen?", "hint": "Was passiert mit den Brettern, wenn die Sonne herauskommt?", "options": ["Wenn die Bretter trocken sind", "Sobald die ersten Besucher kommen", "Wenn es wieder zu regnen beginnt"] }
+      ]
+    },
+    "1": {
+      "title": "Der Pfeil aus Blättern",
+      "text": "Yel stand im Wald vor zwei Wegen, die einander sehr ähnlich sahen. Die Wegführerin hatte auf Steinen einen Pfeil aus Blättern gelegt. Die hellen, trockenen Blätter wehten davon, doch die feuchten dunkelgrünen blieben am Stein haften. Als Yel nicht mehr weiterwusste, suchte er nach der Form, die auf den Steinen übrig war.",
+      "questions": [
+        { "prompt": "Auf welche Blätter kann sich Yel bei der Wegsuche verlassen?", "hint": "Welcher Teil des Pfeils blieb trotz des Windes liegen?", "options": ["Auf die feuchten dunkelgrünen Blätter", "Auf die hellen, trockenen Blätter", "Auf die Blätter, die auf den Weg geweht wurden"] },
+        { "prompt": "Warum zeigen die schwankenden Äste hier nicht den Weg?", "hint": "Wo hat die Wegführerin ihr Zeichen hinterlassen?", "options": ["Sie legte das Zeichen auf Steine, nicht auf Äste.", "Sie ahmte die Richtung des Windes nach.", "Yel merkte sich die Lage der trockenen Blätter."] }
+      ]
+    },
+    "2": {
+      "title": "Die Blume, die abends blüht",
+      "text": "Lina wollte mittags die weißen Blüten am Waldrand sehen, aber alle waren geschlossen. Am Abend kam sie wieder. Jetzt waren die Blüten offen, und große Nachtfalter flogen um sie herum. Am nächsten Tag wollte ihr Bruder die Blüten auch sehen. Lina verglich ihre beiden Besuche und schlug ihm eine Tageszeit vor.",
+      "questions": [
+        { "prompt": "Welche Tageszeit hat Lina vermutlich vorgeschlagen?", "hint": "Wann hat Lina die Blüten offen gesehen?", "options": ["Den Abend", "Die Mittagszeit", "Kurz vor Mittag"] },
+        { "prompt": "Was zeigt die Geschichte vor allem?", "hint": "Was war beim zweiten Besuch anders?", "options": ["Derselbe Ort kann zu verschiedenen Tageszeiten anders aussehen.", "Weiße Blumen wachsen nur am Waldrand.", "Nachtfalter sind mittags leichter zu sehen."] }
+      ]
+    },
+    "3": {
+      "title": "Der Vorrat des Eichhörnchens",
+      "text": "Toprak legte eine Handvoll Haselnüsse an den Rand des Waldwegs. Ein Eichhörnchen nahm sie einzeln und vergrub sie unter verschiedenen Bäumen. Toprak hatte erwartet, dass es alle in dasselbe Nest tragen würde. «Geht ein Versteck verloren, bleiben die anderen», sagte die Wegführerin. Den Inhalt der nächsten Schachtel verteilte Toprak auf mehrere trockene Stellen.",
+      "questions": [
+        { "prompt": "Welchen Vorteil haben die verschiedenen Verstecke?", "hint": "Was bleibt übrig, wenn ein Versteck verloren geht?", "options": ["Ein Teil der Nüsse ist noch zu finden.", "Das Eichhörnchen kann alle Nüsse schneller fressen.", "Alle Nüsse können auf einmal gefunden werden."] },
+        { "prompt": "Welches Verhalten hat Toprak vom Eichhörnchen übernommen?", "hint": "Schau im letzten Satz nach, was Toprak mit den Nüssen gemacht hat.", "options": ["Den Vorrat auf mehrere Stellen zu verteilen", "Den Vorrat in einem Nest zu sammeln", "Die ganze Schachtel am Weg liegen zu lassen"] }
+      ]
+    }
+  },
+  "marsh": {
+    "0": {
+      "title": "Die Notiz des Laternenbauers",
+      "text": "Laternenbauer Deniz sieht, dass Nebel den Weg zur Burg verdeckt. Die blaue Laterne erhellt nur die nähere Umgebung, die gelbe dagegen den fernen Pfad. Deniz hängt die gelbe Laterne an den Anfang des Stegs zum Hügel und die blaue an den Steg neben der Hütte.",
+      "questions": [
+        { "prompt": "Welcher Laterne folgst du, um den fernen Pfad im Nebel zu sehen?", "hint": "Welche Laterne hat Deniz an den Steg zum Hügel gehängt, um den fernen Weg zu zeigen?", "options": ["Der gelben Laterne", "Der blauen Laterne", "Dem Pfad ohne Laterne"] },
+        { "prompt": "Du musst den Torschlüssel bei Deniz’ Hütte holen. Welcher Laterne folgst du?", "hint": "Welche Laterne hat Deniz an den Steg neben der Hütte gehängt?", "options": ["Der blauen Laterne", "Der gelben Laterne", "Dem Pfad ohne Laterne"] }
+      ]
+    },
+    "1": {
+      "title": "Das Flüstern im Schilf",
+      "text": "Efe betrachtete die beiden Stege im Moor. Am westlichen Steg raschelte das Schilf, aber die Holzpfosten standen gerade. Am östlichen Steg war es windstill. Trotzdem neigte sich ein Pfosten zur Seite, sobald Wasser dagegen schwappte. «Achte auf die Pfosten, nicht auf den Lärm», sagte Efe zu seinem Freund.",
+      "questions": [
+        { "prompt": "Welcher Steg sieht sicherer aus?", "hint": "Bei einem Steg stehen alle Pfosten gerade. Beim anderen neigt sich einer.", "options": ["Der westliche Steg", "Der östliche Steg", "Beide sehen gleich sicher aus."] },
+        { "prompt": "Warum verlässt sich Efe nicht auf die Geräusche?", "hint": "Woher kommt das Geräusch im Westen?", "options": ["Das Rascheln des Schilfs bedeutet nicht, dass der Steg wackelt.", "Schilf raschelt nur an einem beschädigten Steg.", "Der östliche Steg ist im Wind leichter zu hören."] }
+      ]
+    },
+    "2": {
+      "title": "Wo endet die Spur?",
+      "text": "Mina suchte im Feuchtgebiet nach der Spur eines Wasservogels. Im Sand sah sie schmale Zehenabdrücke, die alle zum Wasser führten. Auf der anderen Seite war der Schlamm unberührt. Ihre Freundin vermutete, dass der Vogel am anderen Ufer war. Mina erinnerte daran, dass er vom Ufer wegschwimmen oder wegfliegen konnte.",
+      "questions": [
+        { "prompt": "Was lässt sich anhand der Abdrücke sicher sagen?", "hint": "Achte darauf, wohin die Spur zeigt, nicht darauf, wo der Vogel ankam.", "options": ["Die Abdrücke führen zum Wasser.", "Der Vogel ist ans andere Ufer gelaufen.", "Der Vogel ist bestimmt weggeflogen."] },
+        { "prompt": "Was bedeutet es, dass am anderen Ufer keine neuen Abdrücke sind?", "hint": "Mina nennt mehr als eine Möglichkeit.", "options": ["Die Spur allein verrät nicht, was der Vogel danach tat.", "Der Vogel ist sicher nicht ins Wasser gegangen.", "Am anderen Ufer muss man nie nach Spuren suchen."] }
+      ]
+    },
+    "3": {
+      "title": "Der schwimmende Korb",
+      "text": "Als Aras seinen Schilfkorb auf dem Holzfloß transportierte, neigte sich das Floß zur Seite. Der Korb war nicht schwer, stand aber ganz am Rand. Aras zog ihn auf die Mittellinie, und das Floß lag wieder gerade. Als ein Reisender noch einen Korb abstellen wollte, überlegte Aras zuerst, wohin beide Körbe sollten.",
+      "questions": [
+        { "prompt": "Wie brachte Aras das Floß zuerst wieder ins Gleichgewicht?", "hint": "Aras hat den Korb nicht geleert, sondern versetzt.", "options": ["Er zog den Korb in die Mitte.", "Er schob ihn noch weiter an den Rand.", "Er schüttete den Inhalt des Korbs ins Wasser."] },
+        { "prompt": "Warum denkt Aras beim zweiten Korb noch einmal über den Platz nach?", "hint": "Überlege, auf welcher Seite das Gewicht lag, als das Floß kippte.", "options": ["Wenn beide Körbe am selben Rand stehen, kann das Floß erneut kippen.", "Nur die Größe der Körbe beeinflusst das Gleichgewicht.", "Mit dem zweiten Korb verschwindet die Mitte des Floßes."] }
+      ]
+    }
+  },
+  "ruins": {
+    "0": {
+      "title": "Das Geheimnis der Uhrmacherin",
+      "text": "Die Uhrmacherin Ekin untersucht den Mechanismus für das Licht der Burg. Zuerst setzt sie das kleine Zahnrad ein, danach dreht sie den großen Hebel. Der Hebel bewegt sich nur, wenn das Zahnrad eingesetzt ist. Ekin sagt, dass es nicht funktioniert, den Hebel zuerst zu drehen.",
+      "questions": [
+        { "prompt": "Was muss zuerst getan werden, um das Licht einzuschalten?", "hint": "Welches Teil muss eingesetzt sein, damit sich der Hebel bewegt?", "options": ["Das kleine Zahnrad einsetzen", "Den großen Hebel drehen", "Das kleine Zahnrad herausnehmen"] },
+        { "prompt": "Was passiert, wenn jemand den Hebel ohne das Zahnrad zu drehen versucht?", "hint": "Was braucht der Hebel, damit er sich bewegen lässt?", "options": ["Der Hebel bewegt sich nicht.", "Das Licht geht sofort an.", "Das kleine Zahnrad setzt sich von allein ein."] }
+      ]
+    },
+    "1": {
+      "title": "Die zwei Schatten des Turms",
+      "text": "Wächterin Narin markierte morgens, wie weit der Schatten des Turms reichte: bis zur zerbrochenen Mauer. Als sie mittags zurückkam, war der Schatten kürzer und reichte nur noch bis zur Treppe. Ihr Freund meinte, der Turm sei geschrumpft. Narin zeigte ihm, dass die Steine unverändert lagen und nur die Sonne anders am Himmel stand.",
+      "questions": [
+        { "prompt": "Warum hat sich die Länge des Schattens vermutlich verändert?", "hint": "Nicht die Steine haben ihren Platz gewechselt. Was dann?", "options": ["Die Sonne stand an einer anderen Stelle am Himmel.", "Der Turm war mittags kleiner.", "Die Treppe war näher an die Mauer gerückt."] },
+        { "prompt": "Welche Beobachtung spricht dagegen, dass der Turm geschrumpft ist?", "hint": "Was hat Narin am Turm überprüft?", "options": ["Die Steine des Turms waren noch am gleichen Platz.", "Mittags war der Schatten kurz.", "Morgens reichte der Schatten bis zur Mauer."] }
+      ]
+    },
+    "2": {
+      "title": "Die Spur der stillen Glocke",
+      "text": "Defne fand eine Glocke auf dem alten Platz. Das Seil war gerissen, doch im Stein darunter war noch die Rille zu sehen, die das wiederholte Ziehen am Seil hinterlassen hatte. Die Statue daneben war glatt. Defne schrieb in ihr Heft, dass die Glocke heute zwar stumm war, früher aber oft geläutet worden sein könnte.",
+      "questions": [
+        { "prompt": "Welcher Hinweis spricht am stärksten dafür, dass die Glocke oft geläutet wurde?", "hint": "Suche nach einer Spur, die auf eine wiederholte Bewegung hinweist.", "options": ["Die Rille des Seils im Stein", "Die glatte Oberfläche der Statue", "Die Stille auf dem Platz"] },
+        { "prompt": "Warum schreibt Defne «könnte»?", "hint": "Hat Defne das Läuten selbst beobachtet oder nur eine Spur entdeckt?", "options": ["Sie hat das Läuten nicht gesehen, sondern aus der Spur darauf geschlossen.", "Sie wusste genau, wie oft die Glocke täglich geläutet wurde.", "Sie hat gesehen, wie die Statue die Glocke geläutet hat."] }
+      ]
+    },
+    "3": {
+      "title": "Die Teile des Mosaiks",
+      "text": "Baran suchte das fehlende Stück des alten Mosaiks im Innenhof. Der erste Stein war blau und hatte die passende Farbe, doch seine Ecken passten nicht in die Lücke. Der zweite Stein hatte einen blauen Rand und eine graue Mitte. Er füllte die Lücke ganz aus und setzte die Linie des angrenzenden Musters fort. Baran merkte, dass Farbe allein nicht ausreicht.",
+      "questions": [
+        { "prompt": "Welche zwei Details zeigen, dass der zweite Stein besser passt?", "hint": "Was passiert mit der Lücke und mit der Linie?", "options": ["Er füllt die Lücke aus und führt die Linie weiter.", "Er ist ganz blau und heller als der andere.", "Er ist grau, und Baran fand ihn zuerst."] },
+        { "prompt": "Worauf sollte Baran achten, wenn er noch ein Stück sucht?", "hint": "Die Farbe des ersten Steins stimmte. Das allein reichte nicht.", "options": ["Ob Farbe, Form und Muster zusammenpassen", "Nur auf die hellste Farbe", "Nur darauf, in welcher Reihenfolge er die Steine findet"] }
+      ]
+    }
+  }
+}
