@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { drawAdventureRound, type Encounter } from '../core/adventureQuestions';
 import type { BadgeId, IslandId } from '../core/progress';
 import type { ScoreBreakdown } from '../core/scoring';
 import type { VoiceStats } from '../ui/VoiceReader';
@@ -59,6 +60,8 @@ interface AppState {
   mode: GameMode;
   textId: string | null;
   playSummary: PlaySummary | null;
+  adventureDecks: ReturnType<typeof drawAdventureRound>['nextDecks'];
+  dealAdventure: () => Encounter[];
   go: (screen: Screen) => void;
   selectProfile: (id: number, screen: Screen) => void;
   finishPlacement: (summary: PlacementSummary) => void;
@@ -67,15 +70,23 @@ interface AppState {
   finishPlay: (summary: PlaySummary) => void;
 }
 
-export const useApp = create<AppState>((set) => ({
+export const useApp = create<AppState>((set, get) => ({
   screen: 'profiles',
   profileId: null,
   placementSummary: null,
   mode: 'explore',
   textId: null,
   playSummary: null,
+  adventureDecks: {},
+  dealAdventure: () => {
+    const { encounters, nextDecks } = drawAdventureRound(get().adventureDecks);
+    set({ adventureDecks: nextDecks });
+    return encounters;
+  },
   go: (screen) => set({ screen }),
-  selectProfile: (profileId, screen) => set({ profileId, screen }),
+  selectProfile: (profileId, screen) => set((state) => ({
+    profileId, screen, adventureDecks: state.profileId === profileId ? state.adventureDecks : {},
+  })),
   finishPlacement: (placementSummary) => set({ placementSummary, screen: 'placementResult' }),
   chooseMode: (mode) => set({ mode, screen: 'textSelect' }),
   startPlay: (textId) => set({ textId, screen: 'play' }),
