@@ -67,11 +67,35 @@
 .adventure-answers { display: grid; gap: .5rem; }
 .adventure-answers .btn { justify-content: flex-start; min-height: 44px; padding: .5rem .65rem; text-align: left; background: #ecf4eb; }
 .adventure-answers .btn:hover { background: #e3eedb; }
+.adventure-mist { pointer-events: none; }
+.adventure-mist.cleared { opacity: 0; }
+.adventure-lantern-signs { color: #fffaf0; padding: .6rem .65rem .15rem; }
+.adventure-lantern-signs p { margin: 0 0 .45rem; line-height: 1.4; }
+.adventure-lantern-signs ul { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: 0 0 .3rem; list-style: none; }
+.adventure-lantern-signs li { flex: 1 1 11rem; display: flex; align-items: center; gap: .4rem; border: 1px solid #6f8b91; border-radius: 6px; padding: .3rem; font-size: .86rem; }
+.adventure-lantern-tag { display: grid; place-items: center; flex: 0 0 1.5rem; height: 1.5rem; border-radius: 4px; color: #243746; font-weight: 800; }
+.adventure-lantern-tag.route-A { background: #ffe29a; }
+.adventure-lantern-tag.route-B { background: #9fe5ff; }
+.adventure-lantern-signs p.adventure-route-hint { color: #ffe29a; font-size: .85rem; }
+.adventure-notebook-button { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .35rem .65rem; border: 1px solid #8eacae; border-radius: 7px; color: #fff5d6; background: #304e58; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; }
+.adventure-notebook-button:hover { background: #3e6470; }
+.adventure-notebook { width: min(34rem, calc(100% - 1.5rem)); max-height: 85dvh; padding: 1rem; border: 2px solid #987b54; border-radius: 12px; color: var(--ink); background: #fffdf7; }
+.adventure-notebook::backdrop { background: rgb(24 42 46 / .72); }
+.adventure-notebook-head { display: flex; align-items: center; justify-content: space-between; gap: .55rem; margin-bottom: .75rem; }
+.adventure-notebook-head h3 { display: flex; align-items: center; gap: .4rem; margin: 0; }
+.adventure-notebook-head .btn { padding: .35rem .55rem; }
+.adventure-notebook article + article { border-top: 1px solid #e3d6c2; padding-top: .75rem; }
+.adventure-notebook h4 { margin: .25rem 0; }
+.adventure-notebook article p { margin: .35rem 0 .75rem; line-height: 1.55; }
 @media (prefers-reduced-motion: no-preference) {
+  .adventure-mist { transition: opacity .85s ease-out; }
+  .adventure-mist path { animation: adventure-fog-drift 6s ease-in-out infinite alternate; }
+  .adventure-mist path + path { animation-direction: alternate-reverse; }
   .adventure-world { animation: adventure-reveal .4s ease-out; }
   .adventure-sprite { animation: adventure-step .22s ease-out, adventure-idle 2.6s .22s ease-in-out infinite; }
   .adventure-glimmer, .adventure-ripple { animation: adventure-shine 2.4s ease-in-out infinite alternate; }
 }
+@keyframes adventure-fog-drift { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
 @keyframes adventure-reveal { from { opacity: .35; } to { opacity: 1; } }
 @keyframes adventure-step { from { transform: translateY(-5px); } to { transform: translateY(0); } }
 @keyframes adventure-idle { 50% { transform: translateY(-2px); } }

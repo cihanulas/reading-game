@@ -15,5 +15,6 @@ SES VE MÜZİK
 GÖRSELLER VE YAZI TİPLERİ
 - Ada, karakter, deniz ve sandık çizimleri bu oyun için oluşturulmuştur.
 - Crystal Valley: original isometric terrain, character sprites, and reading passages created for this game.
+- Crystal Valley's marsh uses lantern markers and a replayable reading clue. Notebook entries belong to the current run only.
 - Arayüz simgeleri: Lucide (https://lucide.dev), ISC lisansı.
 - Nunito ve Fraunces yazı tipleri: SIL Open Font License 1.1; @fontsource paketleriyle yerel sunulur.

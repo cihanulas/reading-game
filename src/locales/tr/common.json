@@ -22,7 +22,7 @@
     "left": "Sol üste ilerle",
     "right": "Sağ alta ilerle",
     "introTitle": "Vadinin ışığı kayboldu!",
-    "intro": "Ormanı, sisli bataklığı ve taş harabeleri keşfet. Gezginlerin öykülerini oku, soruları çöz ve geçitleri aç. Yan patikalarda saklı kristalleri ara! Her görev 100, her kristal 10 puan. Üç canın var; yanlış cevap bir can götürür.",
+    "intro": "Ormanı, sisli bataklığı ve taş harabeleri keşfet. Gezginlerin öykülerini oku, ipuçlarını kullan ve geçitleri aç. Her görev 100, her kristal 10 puan. Üç canın var; soru kartlarındaki yanlış cevaplar bir can götürür.",
     "temporary": "Bu kısa maceranın puanı ve ilerlemesi yalnızca bu turda geçerlidir; çıkınca kaydedilmez.",
     "start": "Maceraya başla",
     "exploreTitle": "Yolu keşfet",
@@ -35,7 +35,19 @@
     "wonMessage": "Hikâyelerdeki ipuçlarını birleştirip ışığı kaleye ulaştırdın. Bu turda {{score}} puan kazandın!",
     "lostTitle": "Maceran burada durdu",
     "lostMessage": "Bazen ipuçları ilk bakışta gizlenir. Yeniden başlayıp hikâyeleri tekrar okuyabilirsin. Bu turdaki puanın: {{score}}.",
-    "restart": "Yeni sorularla oyna"
+    "restart": "Yeni sorularla oyna",
+    "notebook": {
+      "title": "Keşif defteri",
+      "close": "Kapat"
+    },
+    "marsh": {
+      "clueHelp": "İpucu defterine yazıldı. Şimdi bu bilgiyi kullanıp bataklıktaki iki fenerli geçitten birine yürü.",
+      "follow": "Fenerlere doğru yola çık",
+      "chooseTitle": "Hangi fenerin yolundan gideceksin?",
+      "chooseHelp": "Haritadaki A ve B işaretli fenerlerin açıklamalarını oku. Seçtiğin fenerin yanına yürü. İpucunu defterinden istediğin zaman tekrar okuyabilirsin.",
+      "wrong": "Bu geçitte sis açılmadı. Canın ve puanın değişmedi.",
+      "cleared": "Sis dağıldı! Geçit artık açık."
+    }
   },
   "journey": {
     "title": "Kaptanın yolculuğu",

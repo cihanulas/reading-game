@@ -22,7 +22,7 @@
     "left": "Nach links oben gehen",
     "right": "Nach rechts unten gehen",
     "introTitle": "Das Licht des Tals ist verschwunden!",
-    "intro": "Erkunde den Wald, das Nebelmoor und die Ruinen. Lies die Geschichten der Reisenden und beantworte ihre Fragen, um die Tore zu öffnen. Suche auf den Nebenwegen nach Kristallen! Jede Aufgabe bringt 100 Punkte, jeder Kristall 10. Du hast drei Leben und verlierst eines pro falscher Antwort.",
+    "intro": "Erkunde den Wald, das Nebelmoor und die Ruinen. Lies die Geschichten der Reisenden und nutze ihre Hinweise, um die Tore zu öffnen. Jede Aufgabe bringt 100 Punkte, jeder Kristall 10. Du hast drei Leben und verlierst eines pro falscher Antwort auf einer Fragekarte.",
     "temporary": "Punkte und Fortschritt gelten nur für diese Runde und werden beim Verlassen nicht gespeichert.",
     "start": "Abenteuer beginnen",
     "exploreTitle": "Erkunde den Weg",
@@ -35,7 +35,19 @@
     "wonMessage": "Du hast die Hinweise verbunden und das Licht zur Burg gebracht. In dieser Runde hast du {{score}} Punkte gesammelt!",
     "lostTitle": "Dein Abenteuer pausiert hier",
     "lostMessage": "Manchmal sind Hinweise nicht sofort zu erkennen. Du kannst neu anfangen und die Geschichten noch einmal lesen. Deine Punkte in dieser Runde: {{score}}.",
-    "restart": "Mit neuen Fragen spielen"
+    "restart": "Mit neuen Fragen spielen",
+    "notebook": {
+      "title": "Entdeckertagebuch",
+      "close": "Schließen"
+    },
+    "marsh": {
+      "clueHelp": "Der Hinweis steht in deinem Tagebuch. Nutze ihn und geh zu einem der beiden Laternenpfade im Moor.",
+      "follow": "Zu den Laternen aufbrechen",
+      "chooseTitle": "Welcher Laterne folgst du?",
+      "chooseHelp": "Lies die Schilder zu den Laternen A und B und geh zu deiner gewählten Laterne. Den Hinweis kannst du jederzeit im Tagebuch nachlesen.",
+      "wrong": "An diesem Übergang bleibt der Nebel dicht. Deine Leben und Punkte bleiben gleich.",
+      "cleared": "Der Nebel ist weg! Das Tor ist offen."
+    }
   },
   "journey": {
     "title": "Deine Lesereise",
